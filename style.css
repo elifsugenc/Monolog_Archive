@@ -1,0 +1,91 @@
+:root {
+  --ink: #191d23;
+  --muted: #847f75;
+  --rule: #e6e5e0;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; color: var(--ink); }
+canvas { display: block; }
+
+.head {
+  position: fixed; left: 20px; top: 18px; pointer-events: none; user-select: none;
+  font: 500 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.head span { color: var(--muted); display: block; }
+.error {
+  position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+  font: 14px/1.5 var(--mono); color: var(--muted); text-align: center; padding: 24px;
+}
+
+/* uzaydaki yazılar */
+.pole {
+  font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: var(--c, var(--ink)); padding: 5px 8px 4px;
+  white-space: nowrap; pointer-events: auto; user-select: none; cursor: pointer;
+}
+.pole:hover { outline: 1px solid var(--c, var(--ink)); outline-offset: 2px; }
+.reset {
+  position: fixed; z-index: 20; left: 20px; top: 64px; border: 0; background: none; padding: 0; cursor: pointer;
+  font: 500 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.reset:hover { color: var(--ink); }
+.q {
+  display: flex; align-items: flex-start; gap: 7px;
+  max-width: 210px; cursor: pointer; pointer-events: auto;
+  /* noktanın ortası tam sorunun uzaydaki yerinde dursun */
+  margin-left: -3px; margin-top: -9px;
+}
+.q i {
+  position: relative;
+  flex: none; width: 6px; height: 6px; margin-top: 6px;
+  border-radius: 50%; background: var(--c, var(--ink));
+  transition: transform .2s ease;
+}
+/* noktaların etrafında görünmez büyük bir alan, küçük noktayı yakalamak kolay olsun */
+.q i::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.q:hover i, .q.active i { transform: scale(1.6); }
+.q b {
+  font: 400 14px/1.35 var(--serif); color: var(--ink);
+  background: #fff; padding: 1px 3px;
+  display: none;   /* soru yazısı sadece hover'da ya da kart açıkken görünüyor */
+}
+.q:hover b, .q.active b, .q.pinned b { display: block; }
+.q:hover, .q.active { opacity: 1 !important; z-index: 100000 !important; }
+.q:hover b, .q.active b { background: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* merkezde ülker (M45): yedi verili yıldız */
+.star { position: relative; width: 7px; height: 7px; cursor: default; pointer-events: auto; }
+.star i {
+  position: absolute; inset: 0; transform: rotate(45deg);
+  background: #8294a1;
+}
+.star.merope { width: 11px; height: 11px; cursor: pointer; }
+.star.merope i { background: #f7e9e4; border: 1.5px solid #d07660; }
+.star.merope i::after { content: ""; position: absolute; inset: 2px; background: #d07660; }
+.star span {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font: 400 11px/1 'DM Sans', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .02em;
+  color: #566a78; white-space: nowrap; display: none;
+}
+.star.merope span { color: #b35f4c; }
+.star:hover span { display: block; }
+.star:hover { z-index: 100000 !important; }
+
+/* soruya tıklayınca soldan açılan kart */
+.card {
+  position: fixed; left: 20px; bottom: 44px; width: min(360px, calc(100vw - 40px));
+  background: #fff; border: 1px solid var(--rule); padding: 18px 20px 16px;
+  display: none; z-index: 20;
+}
+.card.open { display: block; }
+.card .meta { font: 11px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card h2 { font: 400 22px/1.3 var(--serif); margin: 8px 0 10px; }
+.card p { font: italic 15px/1.5 var(--serif); margin: 0 0 12px; color: #4e4d47; }
+.card .tags { font: 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.card a { color: var(--ink); font: 500 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; display: inline-block; margin-top: 6px; margin-right: 14px; }
+.card button {
+  position: absolute; right: 12px; top: 10px; border: 0; background: none; cursor: pointer;
+  font: 11px var(--mono); letter-spacing: .1em; color: var(--muted);
+}
+.card button:hover { color: var(--ink); }

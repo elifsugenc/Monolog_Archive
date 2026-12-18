@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Question Archive · Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<!-- sorular: sitedeki archive-data.js ile aynı dosya. sitede güncelleyince buraya da kopyalıyorum -->
+<script src="archive-data.js"></script>
+</head>
+<body>
+<div class="head">The Question Archive<span id="count"></span></div>
+<button type="button" class="reset" id="reset">[ Reset view ]</button>
+<div class="error" id="error">The space could not load. Check the internet connection and refresh the page.</div>
+
+<div class="card" id="card" role="dialog" aria-live="polite">
+  <button type="button" id="close">[ CLOSE ]</button>
+  <div class="meta" id="c-meta"></div>
+  <h2 id="c-q"></h2>
+  <p id="c-r"></p>
+  <div class="tags" id="c-tags"></div>
+  <div id="c-links"></div>
+</div>
+
+<script>
+  // 3D kütüphane yüklenmezse (internet yoksa) uyarı çıksın
+  setTimeout(() => {
+    if (!document.querySelector("canvas")) document.getElementById("error").style.display = "flex";
+  }, 6000);
+</script>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
